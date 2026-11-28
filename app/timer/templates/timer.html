@@ -1,16 +1,31 @@
 {% extends "dash.html" %}
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
-<body>
-    {% content block %}
-        <p>hello</p>
-    {% endblock %}
 
+{% block title %}Timer{% endblock %}
 
-</body>
-</html>
+{% block extra_css %}
+    <link rel="stylesheet" href="{{ url_for('timerBP.static', filename='css/styles.css')}}">
+{% endblock %}
+
+{% block content %}
+    <div class="parentContainer">
+        <div class="childContainer">
+            <div class="optionContainer">
+                <p>Pomodorio</p>
+                <p>Short Break</p>
+                <p>Long Break</p>
+            </div>
+
+            <div class="timerContainer">
+                <p class="counter">60</p>
+            </div>
+
+            <form class="buttonContainer">
+                <input type="button" value="START">
+            </form>
+        </div>
+    </div>
+{% endblock %}
+
+{% block extra_js %}
+    <script src="{{ url_for('timerBP.static', filename='js/script.js')}}" defer></script>
+{% endblock %}
