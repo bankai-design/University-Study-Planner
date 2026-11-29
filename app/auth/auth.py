@@ -35,7 +35,7 @@ def loginPage():
 
         foundUser = User.query.filter_by(email=userEmail, password=usersPass).first()
         if foundUser:
-            return redirect(url_for("authBP.placeholder"))
+            return redirect(url_for("dashBP.dashboardPage"))
         else:
             flash("Account doesn't exist")
             return redirect(url_for("authBP.registerPage"))
@@ -45,7 +45,3 @@ def loginPage():
 @authBP.route("/view")
 def view():
     return render_template("view.html", values=User.query.all())
-
-@authBP.route("/placeholder")
-def placeholder():
-    return "the login was successfull!"

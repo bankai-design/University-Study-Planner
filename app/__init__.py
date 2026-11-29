@@ -11,8 +11,12 @@ def createApp():
     db.init_app(app)
 
     from app.auth.auth import authBP
+    from app.dash.dash import dashBP
+    from app.timer.timer import timerBP
 
     app.register_blueprint(authBP, url_prefix="/auth")
+    app.register_blueprint(dashBP, url_prefix="/dash")
+    app.register_blueprint(timerBP, url_prefix="/timer")
 
     with app.app_context():
         db.create_all()
