@@ -1,0 +1,33 @@
+{% extends "dash.html" %}
+
+{% block title %}Timer{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{{ url_for('timerBP.static', filename='css/styles.css')}}">
+{% endblock %}
+
+{% block content %}
+    <div class="parentContainer">
+        <div class="childContainer">
+            <div class="optionContainer">
+                <p class="mode">Focus</p>
+            </div>
+
+            <div class="timerContainer">
+                <p class="counter"></p>
+            </div>
+
+            <div clas="breakContainer">
+                <p class="breaks">#1</p>
+            </div>
+
+            <form class="buttonContainer">
+                <input type="button" value="START">
+            </form>
+        </div>
+    </div>
+{% endblock %}
+
+{% block extra_js %}
+    <script src="{{ url_for('timerBP.static', filename='js/script.js')}}" defer></script>
+{% endblock %}
