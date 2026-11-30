@@ -5,3 +5,11 @@ timerBP = Blueprint("timerBP", __name__, template_folder="templates", static_fol
 @timerBP.route("/pomodorio")
 def pomodorio():
     return render_template("timer.html")
+
+@timerBP.route("/short")
+def shortBreak():
+    return render_template("short.html")
+
+@timerBP.route("/long")
+def longBreak():
+    return render_template("long.html")
