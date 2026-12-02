@@ -1,0 +1,31 @@
+{% extends "dash.html" %}
+
+{% block title %}Calendar{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{{ url_for('calBP.static', filename='css/styles.css')}}">
+{% endblock %}
+
+
+{% block content %}
+    <div class="parentContainer">
+        <div class="childContainer">
+            {% for _ in range(firstDayWeekday) %}   <!-- Loops through to create empty cells on previous month weekdays that are before the 1st week day of current month -->
+                <div class="calendarDay emptyCell"></div> <!-- if firstWeekDay was on a wednesday, then firstWeekDay = 2 so it creates empty cells for the days monday and tuesday as they are apart of previous month-->
+            {% endfor %}
+
+            {% for day in range(1, totalDays + 1) %}
+                <div class="calendarDay">
+                    <div class="dayNum">{{day}}</div>
+                </div>
+            {% endfor %}
+        </div>
+        
+    </div>
+
+
+{% endblock %}
+
+{% block extra_js %}
+    <script src="{{ url_for('calBP.static', filename='js/script.js')}}" defer></script>
+{% endblock %}
