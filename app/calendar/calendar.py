@@ -1,4 +1,5 @@
-from flask import Blueprint, render_template, request
+from flask import Blueprint, render_template
+import requests
 from datetime import datetime
 import calendar
 from icalendar import Calendar as ICSParser
@@ -17,11 +18,11 @@ def viewCalendar():
     eventsByDay = {}
 
     try:
-        response = request.get(icsURL) # sends a HTTP GET request in order to retrieve the raw ICS file content from the url --> icsURL
+        response = requests.get(icsURL) # sends a HTTP GET request in order to retrieve the raw ICS file content from the url --> icsURL
         if response.status_code == 200: # checks if HTTP request was successfull with  status code 200
             cal_data = ICSParser.from_ical(response.text) # parses the raw test into a structured calendar object using the ICS parser library
 
-            for component in cal_data.walk("vvevent"): # loops through all vevents of parsed calendar data
+            for component in cal_data.walk("vevent"): # loops through all vevents of parsed calendar data
                 dtstart = component.get("dtstart") # retrieves the start date/time property object from the event component
                 if dtstart: # ensures that there is a starting time of the event
                     event_date = dtstart.dt # holds the pure python datetime object
@@ -59,4 +60,4 @@ def viewCalendar():
     except Exception as e:  # catches any error, can include --> network timeouts or parsing bugs etc.
         print(f"Could not load timetable feed: {e}")
 
-    return render_template("cal.html", firstDayWeekday=firstDayWeekday, totalDays=totalDays)
+    return render_template("cal.html", firstDayWeekday=firstDayWeekday, totalDays=totalDays, eventsByDay=eventsByDay)
