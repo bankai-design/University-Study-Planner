@@ -1,0 +1,54 @@
+.parentContainer {
+    display: flex;
+    height: 80vh;
+    justify-content: center;
+    align-items: center;
+}
+
+.childContainer {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    grid-template-rows: repeat(5, 1fr);
+    background-color: black;
+}
+
+.calendarDay.emptyCell {
+    background-color: black;
+}
+
+.calendarDay {
+    background-color: white;
+    height: 150px;
+    width: 200px;
+    outline: 2px solid lightgrey;
+}
+
+.calendarDay {
+    display: flex;
+    flex-direction: column;
+    background-color: white;
+    height: 150px;
+    width: 200px;
+    outline: 2px solid lightgrey;
+    overflow: hidden; /* Keeps rounded/cell edges clean */
+}
+
+.event-list {
+    flex: 1;          /* Fills remaining vertical space below .dayNum */
+    min-height: 0;    /* Required in flex/grid children so overflow-y works */
+    overflow-y: auto; /* Shows a vertical scrollbar only when lessons overflow */
+    padding-right: 2px;
+}
+
+.event-badge {
+    display: block;
+    background-color: #e3f2fd;
+    color: #0d47a1;
+    padding: 2px 4px;
+    margin-top: 2px;
+    border-radius: 3px;
+    font-size: 0.75rem;
+    white-space: normal; /* Allows lesson titles to wrap instead of clipping */
+    word-break: break-word;
+}
+
