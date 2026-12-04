@@ -14,11 +14,13 @@ def createApp():
     from app.dash.dash import dashBP
     from app.timer.timer import timerBP
     from app.calendar.calendar import calBP
+    from app.assignment.assignment import assignmentBP
 
     app.register_blueprint(authBP, url_prefix="/auth")
     app.register_blueprint(dashBP, url_prefix="/dash")
     app.register_blueprint(timerBP, url_prefix="/timer")
     app.register_blueprint(calBP, url_prefix="/cal")
+    app.register_blueprint(assignmentBP, url_prefix="/assi")
 
     with app.app_context():
         db.create_all()

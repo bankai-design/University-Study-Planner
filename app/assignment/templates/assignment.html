@@ -1,0 +1,26 @@
+{% extends "dash.html" %}
+
+{% block title %}Assignments{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{{ url_for('assignmentBP.static', filename='css/styles.css')}}">
+{% endblock %}
+
+
+{% block content %}
+    <div class="parentContainer">
+        {% if assignments %}
+            {% for assignment in assignments %}
+                <span>Test: {{assignment.summary}}</span>
+                <span>Date of exam: {{assignment.date}}</span>
+                <span>Starting time of exam: {{assignment.start}}</span>     
+            {% endfor %}
+        {% else %}
+            <p>No upcoming deadlines or coursework found</p>
+        {% endif %}
+    </div>
+{% endblock %}
+
+{% block extra_js %}
+    <script src="{{ url_for('assignmentBP.static', filename='js/script.js')}}" defer></script>
+{% endblock %}
