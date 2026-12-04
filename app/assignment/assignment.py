@@ -1,9 +1,19 @@
 from flask import Blueprint, render_template
-from datetime import datetime
+from datetime import date, datetime, timezone
 import requests
 from icalendar import Calendar as ICSParser
 
 assignmentBP = Blueprint("assignmentBP", __name__, static_folder="static", template_folder="templates")
+
+def normalize_sort_key(dt_val):
+  if isinstance(dt_val, datetime):
+    if dt_val.tzinfo is not None:
+      return dt_val.astimezone(timezone.utc).replace(tzinfo=None)
+    return dt_val
+  if isinstance(dt_val, date):
+    return datetime.combine(dt_val, datetime.min.time())
+  return datetime.max
+
 
 @assignmentBP.route("/assignment")
 def assignmentPage():
